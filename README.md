@@ -105,6 +105,13 @@ push すると自動でビルドが始まります。リポジトリの **Action
 
 ## 4. APK をダウンロード
 
+push ごとに `latest` リリースが更新されるので、スマホのブラウザから次のリンクを開けば
+そのまま最新のAPKがダウンロードできます（ログイン不要）。
+
+**https://github.com/sasamiage/mahjong/releases/latest/download/app-debug.apk**
+
+Actions の成果物から取る場合は次の手順でも取れます。
+
 ワークフローの実行結果ページを開き、下の **Artifacts** にある
 `mahjong-trainer-debug-apk` をクリックすると zip がダウンロードされます。
 解凍すると `app-debug.apk` が入っています。

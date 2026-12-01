@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:   # Actions タブから手動で実行できる
 
+permissions:
+  contents: write   # APK を Release として公開するために必要
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -44,6 +47,17 @@ jobs:
           name: mahjong-trainer-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish APK as "latest" release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest \
+            app/build/outputs/apk/debug/app-debug.apk \
+            --title "牌効率トレーナー（最新ビルド）" \
+            --notes "main の最新コミットから自動ビルドされた debug APK です。下の app-debug.apk をタップしてダウンロードし、スマホにインストールしてください。"
 
       - name: Upload test report on failure
         if: failure()
